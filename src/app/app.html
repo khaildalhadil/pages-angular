@@ -1,18 +1,36 @@
 
 
-
 <nav aria-label="Page navigation example">  
-  <ul class="flex -space-x-px text-sm">
+  <ul class="flex -space-x-px text-sm m-3">
+  <li >
+    <a 
+      [ngClass]="this.currentPage <= 0 ? 'cursor-not-allowed': 'cursor-pointer'"
+      (click)="previous()"
+      class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading font-medium rounded-s-base text-sm px-3 h-10 focus:outline-none ">Previous</a>
+  </li>
     @for(img of images; let i = $index; track i;) {
-      <li [ngClass]="{'bg-blue-700 text-gray-100': currentPage === i}" (click)="changeCureentNumber(1)">
+      <li [ngClass]="{'bg-blue-700 text-gray-100': currentPage === i}" (click)="changeCureentNumber(i)">
         <a href="#" class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading font-medium rounded-s-base text-sm px-3 h-10 focus:outline-none">
           {{i + 1}}
         </a>
       </li>
     }
+    <li>
+      <a
+        [ngClass]="this.currentPage > this.images.length-2 ? 'cursor-not-allowed': 'cursor-pointer'"
+        (click)="next()"
+        class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading font-medium rounded-e-base text-sm px-3 h-10 focus:outline-none">Next</a>
+    </li>
+
   </ul>
 </nav>
 
+<div>
+  <img 
+  class="h-44 ml-5"
+  [src]="this.images[currentPage].url"
+  alt="">
+</div>
 <!-- 
 <nav aria-label="Page navigation example">
   <ul class="flex -space-x-px text-sm">

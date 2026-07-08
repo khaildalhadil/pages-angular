@@ -12,8 +12,19 @@ export class App {
   currentPage: number = 0;
 
   changeCureentNumber(i: number) {
-    console.log(i);
     this.currentPage = i;
+  }
+
+  previous() {
+    if (this.currentPage <= 0) return;
+    console.log(this.currentPage);
+    this.currentPage -= 1;
+  }
+
+  next() {
+    
+    if (this.currentPage > this.images.length-2) return;
+    this.currentPage += 1;
   }
 
   images = [
